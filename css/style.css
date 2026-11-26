@@ -1,0 +1,939 @@
+/* SubSaver styles */
+/* ==========================================================
+   COLOURS
+   Change these to restyle the whole app.
+   ========================================================== */
+:root {
+  color-scheme: dark;
+  --bg: #151a17;
+  --bg2: #1d2420;
+  --card: #232b26;
+  --ink: #eee8db;
+  --mut: #a9ad9f;
+  --line: #344039;
+  --red: #ff5a47;
+  --grass: #3f6b3f;
+  --ok: #7fd18b;
+  --warn: #f2c14e;
+}
+
+/* ==========================================================
+   BASE PAGE STYLES
+   ========================================================== */
+* {
+  box-sizing: border-box;
+  min-width: 0;
+}
+html {
+  scroll-padding-top: 70px;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font:
+    16px/1.55 "Space Grotesk",
+    system-ui,
+    sans-serif;
+  overflow-x: clip;
+}
+h1,
+h2,
+h3 {
+  margin: 0;
+  line-height: 1.05;
+  text-wrap: balance;
+  font-weight: 700;
+}
+h1 {
+  font:
+    800 clamp(34px, 5.4vw, 54px)/1.02 Cinzel,
+    serif;
+  letter-spacing: 0.01em;
+}
+h2 {
+  font-size: clamp(24px, 3vw, 32px);
+}
+h3 {
+  font-size: 18px;
+}
+
+/* ==========================================================
+   LAYOUT
+   .band is a full-width section, .wrap keeps content centred.
+   ========================================================== */
+.band {
+  padding: clamp(26px, 4vw, 60px) max(5vw, 16px);
+}
+.wrap {
+  max-width: 1240px;
+  margin: 0 auto;
+}
+.sub {
+  color: var(--mut);
+  margin: 8px 0 0;
+  max-width: 64ch;
+}
+
+/* ==========================================================
+   SMALL LABEL ("Private. Stays on your device.")
+   ========================================================== */
+.pill {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  padding: 7px 14px;
+  font-size: 14px;
+  background: var(--bg2);
+}
+.pill i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--ok);
+}
+
+/* ==========================================================
+   HOME TAB: TOP AREA AND STATS
+   ========================================================== */
+.hero {
+  background:
+    radial-gradient(900px 420px at 85% 0%, #2a3a33 0%, transparent 70%),
+    var(--bg);
+}
+.htop {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 16px;
+  align-items: start;
+}
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 22px;
+}
+.stat {
+  background: var(--bg2);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 14px 16px;
+}
+.stat b {
+  display: block;
+  font-size: clamp(24px, 3.2vw, 36px);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.stat span {
+  font-size: 14px;
+  color: var(--mut);
+}
+.stat.red b {
+  color: var(--red);
+}
+
+/* ==========================================================
+   THE GRAVEYARD SCENE
+   Moon, tombstones and grass.
+   ========================================================== */
+.scene {
+  position: relative;
+  margin-top: 22px;
+  border-radius: 24px;
+  overflow: hidden;
+  min-height: 330px;
+  background: linear-gradient(#1b2a2a, #22332b 70%);
+  border: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  justify-content: end;
+}
+.moon {
+  position: absolute;
+  right: 7%;
+  top: 28px;
+  width: 74px;
+  height: 74px;
+  border-radius: 50%;
+  background: #f1ead2;
+  box-shadow: 0 0 60px 18px rgba(241, 234, 210, 0.18);
+}
+.scene .msg {
+  position: absolute;
+  left: 24px;
+  top: 22px;
+  right: 120px;
+  font-size: 15px;
+  color: var(--mut);
+}
+.scene .msg b {
+  display: block;
+  font:
+    800 clamp(26px, 4vw, 40px)/1.1 Cinzel,
+    serif;
+  color: var(--ink);
+}
+.stones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px 22px;
+  align-items: end;
+  justify-content: center;
+  padding: 110px 18px 0;
+  position: relative;
+  z-index: 1;
+}
+.stone {
+  width: 132px;
+  min-height: 158px;
+  border-radius: 66px 66px 6px 6px;
+  background: linear-gradient(100deg, #a7ada8 0%, #8c938e 55%, #737a75 100%);
+  color: #2b302d;
+  text-align: center;
+  padding: 26px 10px 10px;
+  box-shadow:
+    inset 3px 3px 0 rgba(255, 255, 255, 0.25),
+    inset -7px 0 0 rgba(0, 0, 0, 0.12),
+    6px 8px 0 rgba(0, 0, 0, 0.25);
+  font-family: Cinzel, serif;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  cursor: pointer;
+  border: 0;
+}
+.stone small {
+  font-size: 11px;
+  font-weight: 600;
+}
+.stone strong {
+  font-size: 15px;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+.stone em {
+  font-style: normal;
+  font-size: 13px;
+  font-weight: 800;
+  color: #7a1d12;
+}
+.stone:focus-visible {
+  outline: 3px solid var(--red);
+  outline-offset: 3px;
+}
+.more {
+  font:
+    700 15px Cinzel,
+    serif;
+  color: var(--ink);
+  align-self: center;
+}
+.ground {
+  height: 46px;
+  background: linear-gradient(var(--grass), #2d4f30);
+  margin-top: -6px;
+  border-top: 4px solid #4f8250;
+}
+.empty {
+  padding: 120px 20px 30px;
+  text-align: center;
+  color: var(--mut);
+}
+
+/* ==========================================================
+   FORMS AND PANELS
+   ========================================================== */
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 360px) minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+  margin-top: 20px;
+}
+form,
+.panel {
+  background: var(--bg2);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 20px;
+}
+label {
+  display: block;
+  font-size: 14px;
+  font-weight: 500;
+  margin: 12px 0 5px;
+}
+input,
+select,
+textarea {
+  width: 100%;
+  font:
+    16px "Space Grotesk",
+    sans-serif;
+  color: var(--ink);
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 10px 12px;
+  min-height: 44px;
+}
+.row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 10px;
+}
+
+/* ==========================================================
+   BUTTONS
+   .gh = outline button, .rd = red button, .sm = small button.
+   ========================================================== */
+button {
+  font:
+    700 15px "Space Grotesk",
+    sans-serif;
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 12px;
+  border: 0;
+  background: var(--ink);
+  color: var(--bg);
+  cursor: pointer;
+}
+button.gh {
+  background: transparent;
+  color: var(--ink);
+  border: 1px solid var(--line);
+}
+button.rd {
+  background: var(--red);
+  color: #2a0702;
+}
+button.sm {
+  min-height: 36px;
+  padding: 0 12px;
+  font-size: 14px;
+}
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid var(--warn);
+  outline-offset: 2px;
+}
+
+/* ==========================================================
+   WEEKLY CHECK-IN FLASHCARDS
+   ========================================================== */
+.flash {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 22px;
+  margin-top: 10px;
+  text-align: center;
+}
+.flash .fk {
+  font-size: 13px;
+  color: var(--mut);
+  font-weight: 700;
+}
+.flash .fn {
+  font:
+    800 30px/1.1 Cinzel,
+    serif;
+  margin: 8px 0 4px;
+  overflow-wrap: anywhere;
+}
+.fbtn {
+  display: grid;
+  gap: 8px;
+}
+.dots {
+  display: flex;
+  gap: 5px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.dots i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--line);
+}
+.dots i.on {
+  background: var(--ok);
+}
+.dots i.cur {
+  background: var(--ink);
+}
+
+/* ==========================================================
+   STATUS TAGS AND BANNERS
+   ========================================================== */
+.t-new {
+  background: #22303a;
+  color: #9cc9ef;
+}
+.due[hidden] {
+  display: none;
+}
+.due {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+  align-items: center;
+  justify-content: space-between;
+  background: #2a2417;
+  border: 1px solid #4a3d1c;
+  border-radius: 16px;
+  padding: 12px 16px;
+  margin-top: 18px;
+}
+
+/* ==========================================================
+   POPUP WINDOWS (Add, Check-in)
+   ========================================================== */
+dialog {
+  background: var(--bg2);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  padding: 24px;
+  width: min(92vw, 460px);
+  max-height: 88vh;
+}
+dialog::backdrop {
+  background: rgba(5, 8, 6, 0.7);
+}
+dialog h2 {
+  font:
+    800 26px/1.1 Cinzel,
+    serif;
+  margin-bottom: 8px;
+}
+
+/* ==========================================================
+   FLOATING "+ Add" BUTTON (phones only)
+   ========================================================== */
+.fab {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 8;
+  border-radius: 99px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+  display: none;
+}
+@media (max-width: 900px) {
+  .fab {
+    display: block;
+  }
+}
+
+/* ==========================================================
+   BUTTONS UNDER THE TITLE
+   ========================================================== */
+.hbtns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+/* ==========================================================
+   TAB BAR AT THE TOP
+   ========================================================== */
+.tabs {
+  position: sticky;
+  top: 0;
+  z-index: 7;
+  background: rgba(21, 26, 23, 0.94);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--line);
+}
+.tabin {
+  max-width: 1240px;
+  margin: 0 auto;
+  display: flex;
+  gap: 4px;
+  overflow-x: auto;
+  padding: 8px max(5vw, 16px) 0;
+  scrollbar-width: none;
+}
+.tabin::-webkit-scrollbar {
+  display: none;
+}
+.tabs button {
+  flex: none;
+  background: transparent;
+  color: var(--mut);
+  border-radius: 10px 10px 0 0;
+  border-bottom: 3px solid transparent;
+  font-weight: 500;
+  padding: 0 14px;
+  min-height: 46px;
+}
+.tabs button[aria-selected="true"] {
+  color: var(--ink);
+  border-bottom-color: var(--red);
+  font-weight: 700;
+}
+.tabs button:hover {
+  color: var(--ink);
+}
+.cn {
+  display: inline-block;
+  min-width: 22px;
+  padding: 1px 7px;
+  border-radius: 99px;
+  background: var(--card);
+  font-size: 12px;
+  font-weight: 700;
+  margin-left: 4px;
+}
+.cn:empty {
+  display: none;
+}
+#nDead {
+  background: #46201b;
+  color: #ff9b8f;
+}
+.pane {
+  min-height: calc(100vh - 160px);
+}
+.pane[hidden] {
+  display: none;
+}
+.tabs .guide {
+  margin-left: auto;
+  align-self: center;
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  min-height: 38px;
+  margin-bottom: 6px;
+  font-weight: 700;
+}
+
+/* ==========================================================
+   PENNY'S GUIDE
+   Dark overlay, highlight box and speech bubble.
+   ========================================================== */
+.tour {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: none;
+}
+.tour.on {
+  display: block;
+}
+.spot {
+  position: fixed;
+  border-radius: 16px;
+  box-shadow: 0 0 0 9999px rgba(6, 9, 7, 0.74);
+  border: 2px solid var(--warn);
+  pointer-events: none;
+  transition:
+    left 0.3s,
+    top 0.3s,
+    width 0.3s,
+    height 0.3s;
+}
+.spot.none {
+  left: 50% !important;
+  top: 45% !important;
+  width: 0 !important;
+  height: 0 !important;
+  border: 0;
+}
+.bub {
+  position: fixed;
+  width: min(370px, calc(100vw - 24px));
+  background: var(--ink);
+  color: #151a17;
+  border-radius: 20px;
+  padding: 16px;
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr);
+  gap: 4px 12px;
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.55);
+  transition:
+    left 0.3s,
+    top 0.3s;
+}
+.bub svg {
+  grid-row: span 2;
+  filter: drop-shadow(0 4px 0 rgba(0, 0, 0, 0.18));
+}
+.bub h4 {
+  margin: 4px 0 0;
+  font:
+    800 19px/1.15 Cinzel,
+    serif;
+}
+.bub p {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.45;
+}
+.bub .bn {
+  grid-column: 1/-1;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+}
+.bub .bn div {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.bub button {
+  background: #151a17;
+  color: var(--ink);
+  min-height: 40px;
+}
+.bub button.lk {
+  background: transparent;
+  color: #4b5048;
+  text-decoration: underline;
+  font-weight: 500;
+  padding: 0 4px;
+}
+.bub .ct {
+  font-size: 12px;
+  color: #5d6258;
+  font-weight: 700;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .bub svg {
+    animation: float 2.6s ease-in-out infinite;
+  }
+  @keyframes float {
+    50% {
+      transform: translateY(-5px);
+    }
+  }
+}
+
+/* ==========================================================
+   INSTALL BANNER
+   ========================================================== */
+.ib[hidden] {
+  display: none;
+}
+.ib {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+  align-items: center;
+  background: #1f3326;
+  border: 1px solid #2f5a3a;
+  border-radius: 16px;
+  padding: 12px 16px;
+  margin-top: 14px;
+}
+.ib > span {
+  flex: 1 1 240px;
+}
+.ib > div {
+  display: flex;
+  gap: 8px;
+}
+
+/* ==========================================================
+   EXAMPLE BUTTONS IN THE ADD POPUP
+   ========================================================== */
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+.chips button {
+  min-height: 34px;
+  font-size: 13px;
+  padding: 0 10px;
+  background: var(--card);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  font-weight: 500;
+}
+
+/* ==========================================================
+   SUBSCRIPTION CARDS
+   ========================================================== */
+.list {
+  display: grid;
+  gap: 12px;
+}
+.sub-c {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 14px 16px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 6px 14px;
+  align-items: center;
+}
+.sub-c .nm {
+  font-weight: 700;
+  font-size: 18px;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.tag {
+  font-size: 12px;
+  font-weight: 700;
+  border-radius: 99px;
+  padding: 2px 9px;
+}
+.t-ok {
+  background: #1f3b26;
+  color: var(--ok);
+}
+.t-risk {
+  background: #3e3317;
+  color: var(--warn);
+}
+.t-dead {
+  background: #46201b;
+  color: #ff9b8f;
+}
+.sub-c .meta {
+  color: var(--mut);
+  font-size: 14px;
+}
+.sub-c .yr {
+  text-align: right;
+  font-weight: 700;
+  font-size: 20px;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.sub-c .yr small {
+  display: block;
+  font-size: 13px;
+  color: var(--mut);
+  font-weight: 500;
+}
+.acts {
+  grid-column: 1/-1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 4px;
+}
+.tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+/* ==========================================================
+   SPENDING TAB
+   ========================================================== */
+.three {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  margin-top: 20px;
+}
+.tl {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+.tl li {
+  display: grid;
+  grid-template-columns: 4.2em minmax(0, 1fr) auto;
+  gap: 10px;
+  align-items: baseline;
+  font-size: 15px;
+}
+.tl .d {
+  font-weight: 700;
+  color: var(--warn);
+  white-space: nowrap;
+}
+.tl .p {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.bar {
+  display: grid;
+  grid-template-columns: 6.5em minmax(0, 1fr) auto;
+  gap: 10px;
+  align-items: center;
+  font-size: 14px;
+  margin-top: 9px;
+}
+.bar .tr {
+  height: 12px;
+  border-radius: 6px;
+  background: var(--bg);
+}
+.bar .fl {
+  height: 100%;
+  border-radius: 6px;
+  background: var(--ink);
+}
+.bar em {
+  font-style: normal;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.big {
+  font:
+    800 clamp(30px, 4vw, 42px)/1 Cinzel,
+    serif;
+  color: var(--red);
+  margin: 6px 0 8px;
+  white-space: nowrap;
+}
+.inst {
+  display: grid;
+  gap: 8px;
+  font-size: 15px;
+}
+
+/* ==========================================================
+   CANCELLED TAB
+   ========================================================== */
+.rest {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 14px;
+}
+.rest div {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 10px 14px;
+  font-size: 14px;
+}
+
+/* ==========================================================
+   SMALL TEXT, TOAST MESSAGE AND FOOTER
+   ========================================================== */
+.note {
+  font-size: 13px;
+  color: var(--mut);
+}
+details summary {
+  cursor: pointer;
+  font-weight: 700;
+  min-height: 32px;
+}
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 20px;
+  transform: translateX(-50%);
+  background: var(--ink);
+  color: var(--bg);
+  border-radius: 14px;
+  padding: 10px 12px 10px 16px;
+  display: none;
+  gap: 12px;
+  align-items: center;
+  z-index: 9;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+  max-width: 92vw;
+}
+.toast.on {
+  display: flex;
+}
+.toast button {
+  background: var(--bg);
+  color: var(--ink);
+  min-height: 36px;
+}
+footer {
+  border-top: 1px solid var(--line);
+  color: var(--mut);
+  font-size: 14px;
+}
+
+/* ==========================================================
+   SMALLER SCREENS
+   Rules below only apply on tablets and phones.
+   ========================================================== */
+@media (max-width: 900px) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .three {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 600px) {
+  .stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .stone {
+    width: 104px;
+    min-height: 130px;
+    padding-top: 20px;
+  }
+  .stone strong {
+    font-size: 13px;
+  }
+  .scene .msg {
+    right: 20px;
+  }
+  .moon {
+    width: 50px;
+    height: 50px;
+    top: auto;
+    bottom: 70px;
+    right: 14px;
+  }
+  .stones {
+    padding-top: 140px;
+  }
+}
+
+/* ==========================================================
+   ANIMATIONS
+   Skipped for users who turn off motion.
+   ========================================================== */
+@media (prefers-reduced-motion: no-preference) {
+  .stone {
+    animation: rise 0.6s both;
+  }
+  .stone:nth-child(2) {
+    animation-delay: 0.1s;
+  }
+  .stone:nth-child(3) {
+    animation-delay: 0.2s;
+  }
+  .stone:nth-child(4) {
+    animation-delay: 0.3s;
+  }
+  @keyframes rise {
+    from {
+      transform: translateY(40px);
+      opacity: 0;
+    }
+  }
+}

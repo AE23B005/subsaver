@@ -1,0 +1,305 @@
+<!doctype html>
+<!-- SubSaver: a simple subscription manager. Structure only. Styles are in css/style.css and logic is in js/app.js. -->
+<html lang="en">
+  <!-- Page settings, fonts, styles and app icon -->
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>SubSaver</title>
+    <link rel="manifest" href="manifest.json" />
+    <meta name="theme-color" content="#151a17" />
+    <link rel="icon" href="icons/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="icons/icon-192.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Space+Grotesk:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <!-- Penny the ghost drawing, reused wherever she appears -->
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <defs>
+        <symbol id="ghost" viewBox="0 0 40 44">
+          <path d="M4 20a16 16 0 0 1 32 0v21l-4-3-4 3-4-3-4 3-4-3-4 3-4-3-4 3z" fill="#f4efe2" />
+          <path d="M27 7a16 16 0 0 1 9 13v21l-4-3-2 1.5V20A16 16 0 0 0 27 7z" fill="#d9d2c0" />
+          <ellipse cx="15" cy="19" rx="2.6" ry="3.4" fill="#1d2420" />
+          <ellipse cx="25" cy="19" rx="2.6" ry="3.4" fill="#1d2420" />
+          <circle cx="15.8" cy="17.8" r=".9" fill="#fff" />
+          <circle cx="25.8" cy="17.8" r=".9" fill="#fff" />
+          <circle cx="11" cy="25" r="2.3" fill="#ff9b8f" opacity=".75" />
+          <circle cx="29" cy="25" r="2.3" fill="#ff9b8f" opacity=".75" />
+          <path
+            d="M17.5 26.5q2.5 2.4 5 0"
+            stroke="#1d2420"
+            stroke-width="1.6"
+            fill="none"
+            stroke-linecap="round"
+          />
+        </symbol>
+      </defs>
+    </svg>
+    <!-- Penny's guide: dark overlay, highlight box and speech bubble -->
+    <div class="tour" id="tour" role="dialog" aria-modal="true" aria-label="Guide">
+      <div class="spot" id="spot"></div>
+      <div class="bub" id="bub"></div>
+    </div>
+    <!-- Tab bar at the top -->
+    <nav class="tabs" role="tablist" aria-label="Sections">
+      <div class="tabin">
+        <button role="tab" data-t="graveyard">Home <span class="cn" id="nDead"></span></button>
+        <button role="tab" data-t="subscriptions">
+          My subscriptions <span class="cn" id="nLive"></span>
+        </button>
+        <button role="tab" data-t="spending">Spending</button>
+        <button role="tab" data-t="cancelled">Cancelled &amp; backup</button>
+        <button class="guide" id="guideBtn" aria-label="Open the guide">
+          <svg viewBox="0 0 40 44" width="20" height="22" aria-hidden="true">
+            <use href="#ghost" /></svg
+          >Guide
+        </button>
+      </div>
+    </nav>
+
+    <!-- TAB 1: HOME (totals, check-in banner, install banner, graveyard scene) -->
+    <section class="band hero pane" id="graveyard" data-tab="graveyard" role="tabpanel">
+      <div class="wrap">
+        <div class="htop">
+          <div>
+            <h1>SubSaver</h1>
+            <p class="sub">Your subscription manager. Find what you pay for but don't use.</p>
+          </div>
+          <div>
+            <span class="pill"><i></i>Private. Stays on your device.</span>
+            <div class="hbtns">
+              <button id="ciOpen">Weekly check-in</button
+              ><button class="gh" id="goAdd">Add a subscription</button
+              ><button class="gh" id="install" hidden>Install app</button>
+            </div>
+          </div>
+        </div>
+        <div class="stats">
+          <div class="stat"><b id="sYear"></b><span>per year</span></div>
+          <div class="stat"><b id="sMonth"></b><span>per month</span></div>
+          <div class="stat red"><b id="sDead"></b><span>per year wasted</span></div>
+          <div class="stat"><b id="sSaved"></b><span>saved per year</span></div>
+        </div>
+        <div class="due" id="due" hidden>
+          <span><b>Weekly check-in is due.</b> <span id="dueN"></span></span
+          ><button class="sm" id="dueGo">Start, takes 30 seconds</button>
+        </div>
+        <div class="ib" id="instBar" hidden>
+          <svg viewBox="0 0 40 44" width="34" height="38" aria-hidden="true">
+            <use href="#ghost" /></svg
+          ><span
+            ><b>Install SubSaver as an app.</b>
+            <span id="instTxt"
+              >It opens from your home screen and keeps your data safer.</span
+            ></span
+          >
+          <div>
+            <button class="sm" id="instGo">Install</button
+            ><button class="sm gh" id="instX">Not now</button>
+          </div>
+        </div>
+        <div class="scene" id="scene"></div>
+        <p class="note" id="demoNote" style="margin-top: 10px"></p>
+      </div>
+    </section>
+
+    <!-- TAB 2: MY SUBSCRIPTIONS (search, list of cards) -->
+    <section class="band pane" id="subscriptions" data-tab="subscriptions" role="tabpanel">
+      <div class="wrap">
+        <h2>Your subscriptions</h2>
+        <p class="sub">
+          Not using something? Tap "Not using it" to send it to the graveyard. The Sunday check-in also finds them for you.
+        </p>
+        <div style="display: flex; gap: 10px; margin-top: 18px; align-items: center">
+          <input
+            id="q"
+            type="search"
+            placeholder="Search your subscriptions"
+            aria-label="Search subscriptions"
+            style="flex: 1"
+          />
+          <button id="addBtn">+ Add</button>
+        </div>
+        <div class="tools" style="margin-top: 12px">
+          <span class="note" id="cnt"></span>
+          <div style="display: flex; gap: 8px; flex-wrap: wrap">
+            <button class="gh sm" id="copy">Copy summary</button
+            ><button class="gh sm" id="clear">Clear all</button>
+          </div>
+        </div>
+        <div class="list" id="list"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: SPENDING (upcoming charges, categories, wasted money) -->
+    <section class="band pane" id="spending" data-tab="spending" role="tabpanel">
+      <div class="wrap">
+        <h2>Where the money goes</h2>
+        <div class="three">
+          <div class="panel">
+            <h3>Next 30 days</h3>
+            <p class="note" style="margin: 4px 0 12px" id="upTot"></p>
+            <ul class="tl" id="up"></ul>
+          </div>
+          <div class="panel">
+            <h3>By category</h3>
+            <div id="cats"></div>
+          </div>
+          <div class="panel">
+            <h3>Wasted money could buy</h3>
+            <div class="big" id="wasteBig"></div>
+            <div class="inst" id="inst"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: CANCELLED (subscriptions you cancelled and how to cancel) -->
+    <section
+      class="band pane"
+      id="cancelled"
+      data-tab="cancelled"
+      role="tabpanel"
+      style="min-height: 0"
+    >
+      <div class="wrap">
+        <h2>Laid to rest</h2>
+        <p class="sub">Money you saved by cancelling.</p>
+        <div class="rest" id="rest"></div>
+        <details style="margin-top: 22px">
+          <summary>How to cancel</summary>
+          <div class="inst" style="margin-top: 8px; color: var(--mut)">
+            <div>
+              <b style="color: var(--ink)">Android:</b> Play Store, profile, Payments and
+              subscriptions.
+            </div>
+            <div>
+              <b style="color: var(--ink)">iPhone:</b> Settings, tap your name, Subscriptions.
+            </div>
+            <div>
+              <b style="color: var(--ink)">UPI autopay:</b> your UPI app, Autopay or Mandates.
+            </div>
+            <div><b style="color: var(--ink)">Card:</b> the service's account settings.</div>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- TAB 4 (continued): BACKUP -->
+    <section
+      class="band pane"
+      id="backup"
+      data-tab="cancelled"
+      role="tabpanel"
+      style="min-height: 0; padding-top: 0"
+    >
+      <div
+        class="wrap"
+        style="border-top: 1px solid var(--line); padding-top: clamp(26px, 4vw, 48px)"
+      >
+        <h2>Backup</h2>
+        <p class="sub">Move your list to another device.</p>
+        <textarea
+          id="bk"
+          rows="4"
+          placeholder="Paste a backup here"
+          style="margin-top: 14px"
+        ></textarea>
+        <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px">
+          <button id="bkCopy">Copy backup</button
+          ><button class="gh" id="bkLoad">Restore from box</button>
+        </div>
+        <p class="note" id="bkMsg"></p>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="band">
+      <div class="wrap">Your data stays in this browser. No account, no server.</div>
+    </footer>
+    <!-- Floating "+ Add" button, only visible on phones -->
+    <button class="fab" id="fab">+ Add</button>
+
+    <!-- POPUP: add or edit a subscription -->
+    <dialog id="addD">
+      <form id="f" autocomplete="off" style="border: 0; padding: 0; background: none">
+        <h3 id="fTitle">Add a subscription</h3>
+        <label for="fn">What are you paying for?</label
+        ><input id="fn" required placeholder="Type any subscription" />
+        <div class="note" style="margin-top: 8px">Or tap an example:</div>
+        <div class="chips" id="chips"></div>
+        <div class="row">
+          <div>
+            <label for="fp">Price (₹)</label
+            ><input
+              id="fp"
+              type="number"
+              min="0"
+              step="1"
+              required
+              inputmode="decimal"
+              placeholder="199"
+            />
+          </div>
+          <div>
+            <label for="fc">Billed every</label
+            ><select id="fc">
+              <option value="w">Week</option>
+              <option value="m" selected>Month</option>
+              <option value="q">3 months</option>
+              <option value="y">Year</option>
+            </select>
+          </div>
+        </div>
+        <details id="more">
+          <summary>More details (optional)</summary>
+          <div class="row">
+            <div><label for="fr">Next charge on</label><input id="fr" type="date" /></div>
+            <div>
+              <label for="fk">Category</label
+              ><select id="fk">
+                <option>Streaming</option>
+                <option>Music</option>
+                <option>Food</option>
+                <option>Cloud</option>
+                <option>Fitness</option>
+                <option>Work</option>
+                <option>Gaming</option>
+                <option>Other</option>
+              </select>
+            </div>
+          </div>
+        </details>
+        <input id="fl" type="hidden" />
+        <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-top: 6px">
+          <button type="submit" id="fSave">Add</button
+          ><button type="button" class="gh" id="fCancel">Cancel</button>
+        </div>
+      </form>
+    </dialog>
+
+    <!-- POPUP: weekly check-in flashcards -->
+    <dialog id="ci">
+      <h2>Weekly check-in</h2>
+      <p class="sub" style="margin-bottom: 8px">One card per subscription. Tap an answer.</p>
+      <div id="ciList"></div>
+      <p class="note" id="ciRes" style="margin-top: 12px"></p>
+      <div style="display: flex; justify-content: end; margin-top: 12px">
+        <button class="gh" id="ciDone">Skip</button>
+      </div>
+    </dialog>
+    <!-- Small message at the bottom with Undo -->
+    <div class="toast" id="toast" role="status">
+      <span id="tMsg"></span><button id="tUndo">Undo</button>
+    </div>
+
+    <!-- All the app logic -->
+    <script src="js/app.js"></script>
+  </body>
+</html>
